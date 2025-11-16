@@ -1,0 +1,5 @@
+grpc:
+  client:
+    patientclient:
+      address: static://localhost:9002/
+      negotiationType: plaintext

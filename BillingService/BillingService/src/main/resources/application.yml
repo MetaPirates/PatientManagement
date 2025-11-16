@@ -1,0 +1,4 @@
+grpc:
+  server:
+    port: 9002
+    negotiationType: plaintext

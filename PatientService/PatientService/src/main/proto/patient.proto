@@ -1,0 +1,20 @@
+syntax="proto3";
+option java_multiple_files=true;
+option java_outer_classname="PatientServer";
+option java_package="com.patient.service";
+
+
+service BillingService{
+  rpc createBillingAcc(BillingReq) returns (BillingRes);
+}
+
+message BillingReq{
+  int32 id=1;
+  string treatment=2;
+}
+message BillingRes{
+  int32 id=1;
+  string treatment=2;
+  double cost=3;
+
+}

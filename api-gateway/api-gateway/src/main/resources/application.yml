@@ -1,0 +1,36 @@
+server:
+  port: 9003
+
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: PatientService
+          uri: http://localhost:9000/patient/
+          predicates:
+            - Path=/patient/**
+          filters:
+            - JwtValidation=staff
+
+        - id: AuthService
+          uri: http://localhost:9004/auth/
+          predicates:
+            - Path=/auth/**
+
+
+        - id: BillService
+          uri: http://localhost:9000/bill/
+          predicates:
+            - Path=/bill/**
+          filters:
+            - JwtValidation=acc
+
+
+        - id: DocService
+          uri: http://localhost:9000/doc/
+          predicates:
+            - Path=/doc/**
+          filters:
+            - JwtValidation=doc
+
